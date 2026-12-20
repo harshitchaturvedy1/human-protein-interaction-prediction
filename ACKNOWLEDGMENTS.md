@@ -1,6 +1,6 @@
 # Acknowledgments
 
-Sai Panda collaborated on the project and contributed to an early draft of the discussion. The software authors are Harshit Chaturvedy and Shivansh Sahni.
+Saioshan Panda collaborated on the project and contributed to an early draft of the discussion. The software authors are Harshit Chaturvedy and Shivansh Sahni.
 
 ## Data sources
 

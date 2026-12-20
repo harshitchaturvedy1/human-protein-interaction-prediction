@@ -1,6 +1,8 @@
 # Sequence-Based Evaluation of Human Protein-Protein Interactions Using BioGRID
 
-**Harshit Chaturvedy and Shivansh Sahni** · Software v1.0.0
+**Harshit Chaturvedy and Shivansh Sahni** · Software v1.0.0 · 19 December 2026
+
+[Zenodo DOI 10.5281/zenodo.25433292](https://doi.org/10.5281/zenodo.25433292) · [Methods and results](RESULTS.md) · [Data](data/README.md) · [Earlier code](archive/pre-v1.0.0/)
 
 Can the length, mass and chemical properties of two proteins tell us whether BioGRID records a physical interaction between them? We tested this on 954 distinct human pairs. In each of five splits, the models saw neither test partner’s gene symbol during training.
 
@@ -11,13 +13,13 @@ Can the length, mass and chemical properties of two proteins tell us whether Bio
 | XGBoost | 0.532 | 0.543 | 0.558 | 0.552 |
 | Random Forest | 0.531 | 0.532 | 0.555 | 0.555 |
 
-The [original summary](results/reported.csv) preserves the values reported in the [source repository](https://github.com/harshitchaturvedy1/human-protein-interaction-prediction/blob/fc35a9a40d79f07872a16660ff4433edfc1afbd7/README.md). The [verification files](results/verification/) contain new predictions, split assignments and metrics. [Results and methods](RESULTS.md) explains the numerical differences and control experiments.
+The [original summary](results/reported.csv) preserves the reported values. The [verification run](results/verification/) includes the predictions, split assignments and metrics used in the figure. See [Results and methods](RESULTS.md) for the numerical differences and control experiments.
 
 ![ROC-AUC estimates with 95% bootstrap intervals for the verification run. Every interval includes 0.50.](results/verification_auc.svg)
 
 ## Run the evaluation
 
-Both inputs are included. After installing the dependencies, the analysis runs offline on a CPU. Use Python 3.11 in the extracted project directory.
+Both inputs are included. Use Python 3.11 and run the commands below from the repository root or the extracted Zenodo directory. After installation, the evaluation runs offline on a CPU.
 
 ```bash
 python3.11 -m venv .venv
@@ -41,6 +43,8 @@ Each split pairs recorded interactions with an equal number of pairs absent from
 
 ## Citation and credits
 
-Chaturvedy, H., & Sahni, S. *Sequence-Based Evaluation of Human Protein-Protein Interactions Using BioGRID* (version 1.0.0) [Computer software]. [GitHub](https://github.com/harshitchaturvedy1/human-protein-interaction-prediction). See [CITATION.cff](CITATION.cff).
+Chaturvedy, H., & Sahni, S. (2026). *Sequence-Based Evaluation of Human Protein-Protein Interactions Using BioGRID* (version 1.0.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25433292](https://doi.org/10.5281/zenodo.25433292)
 
-Sai Panda contributed as a project collaborator. [Acknowledgments](ACKNOWLEDGMENTS.md) includes the data sources and attribution. The [GNU General Public License v3.0](LICENSE) covers the software. BioGRID and UniProt data retain their respective licenses.
+The [Zenodo record](https://zenodo.org/records/25433292) preserves the deposited ZIP. This repository adds the DOI to [CITATION.cff](CITATION.cff) and keeps the [pre-release scripts](archive/pre-v1.0.0/) for comparison. The evaluation code, inputs and results match the deposited files.
+
+Saioshan Panda contributed as a project collaborator. See the [acknowledgments](ACKNOWLEDGMENTS.md) for data sources and attribution. The [GNU General Public License v3.0](LICENSE) covers the software. BioGRID and UniProt data retain their respective licenses.

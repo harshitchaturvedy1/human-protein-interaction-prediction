@@ -7,26 +7,35 @@
   "language": "eng",
   "creators": [
     {
-      "name": "Chaturvedy, Harshit"
+      "name": "Chaturvedy, Harshit",
+      "affiliation": "Forsyth Central High School"
     },
     {
-      "name": "Sahni, Shivansh"
+      "name": "Sahni, Shivansh",
+      "affiliation": "Detroit Country Day School",
+      "orcid": "0009-0003-8930-3883"
     }
   ],
   "contributors": [
     {
-      "name": "Panda, Sai",
-      "type": "ProjectMember"
+      "name": "Panda, Saioshan",
+      "type": "ProjectMember",
+      "affiliation": "Forsyth Central High School"
     }
   ],
-  "description": "This software tests whether six sequence properties distinguish recorded human protein interactions from pairs absent from the human physical interaction subset of BioGRID 5.0.253. XGBoost and Random Forest use 12 order-independent features derived from length, molecular weight, aromaticity, instability index, hydropathy and isoelectric point. The evaluation starts with 954 distinct observed pairs. Each of five splits separates training and test pairs by gene symbol. Both models performed near chance. The original analysis reported mean ROC-AUC values of 0.532 for XGBoost and 0.531 for Random Forest. A separate verification run gave 0.543 and 0.532, respectively. All ten 95% bootstrap intervals in that run included 0.5. The archive includes the sequence sample, the full exclusion index, evaluation code, original summary statistics and per-split verification files.",
+  "description": "This software provides a computational framework for evaluating the predictive utility of sequence-derived physicochemical properties in human protein-protein interaction prediction using experimentally documented interactions from BioGRID release 5.0.253.\n\nThe workflow incorporates 1,214,422 human physical interaction evidence records, a sequence-enriched sample of 1,000 observations, and a comprehensive exclusion index of 910,954 distinct interaction pairs. Following preprocessing and canonicalization, 954 unique observed interaction pairs involving 1,594 gene symbols were retained for evaluation.\n\nTwelve symmetric features were constructed from six protein properties, including sequence length, molecular weight, aromaticity, instability index, hydropathy, and isoelectric point. XGBoost and Random Forest classifiers were evaluated across five protein-disjoint partitions defined by gene symbol, with independently sampled unobserved pairs, bootstrap confidence intervals, and control experiments.\n\nThe original evaluation yielded mean ROC-AUC values of 0.532 and 0.531 for XGBoost and Random Forest, respectively. An independent computational verification yielded corresponding values of 0.543 and 0.532. Both analyses indicate that the evaluated physicochemical descriptors provide limited discriminatory power when generalizing to previously unseen gene symbols.\n\nThis release includes the complete evaluation workflow, sequence-enriched dataset, interaction exclusion index, feature engineering procedures, model evaluation scripts, split assignments, test predictions, statistical summaries, and reproducibility checks.\n\nThe software is distributed under the GNU General Public License v3.0. BioGRID and UniProt data retain their respective MIT and CC BY 4.0 licenses.",
   "keywords": [
-    "protein-protein interactions",
+    "Protein-protein interactions",
+    "Bioinformatics",
+    "Computational biology",
+    "Machine learning",
     "BioGRID",
-    "protein sequences",
-    "protein-disjoint evaluation",
-    "machine learning",
+    "Protein sequence analysis",
+    "Protein-disjoint evaluation",
+    "Physicochemical properties",
     "XGBoost",
-    "random forest"
+    "Random Forest",
+    "Feature engineering",
+    "Computational reproducibility"
   ]
 }
