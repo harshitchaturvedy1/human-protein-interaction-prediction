@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: Sequence-Based Evaluation of Human Protein-Protein Interactions Using BioGRID
+message: Please cite this version of the software if you use the code, evaluation splits, or results.
+type: software
+version: 1.0.0
+authors:
+- family-names: Chaturvedy
+  given-names: Harshit
+- family-names: Sahni
+  given-names: Shivansh
+repository-code: https://github.com/harshitchaturvedy1/human-protein-interaction-prediction
+license: GPL-3.0-only
+keywords:
+- protein-protein interactions
+- BioGRID
+- protein sequences
+- protein-disjoint evaluation
+- machine learning
+- XGBoost
+- random forest
+abstract: This software tests whether six sequence properties distinguish recorded human protein
+  interactions from pairs absent from the human physical interaction subset of BioGRID 5.0.253.
+  XGBoost and Random Forest use 12 order-independent features derived from length, molecular weight,
+  aromaticity, instability index, hydropathy and isoelectric point. The evaluation starts with 954
+  distinct observed pairs. Each of five splits separates training and test pairs by gene symbol.
+  Both models performed near chance. The original analysis reported mean ROC-AUC values of 0.532
+  for XGBoost and 0.531 for Random Forest. A separate verification run gave 0.543 and 0.532, respectively.
+  All ten 95% bootstrap intervals in that run included 0.5. The archive includes the sequence sample,
+  the full exclusion index, evaluation code, original summary statistics and per-split verification
+  files.
