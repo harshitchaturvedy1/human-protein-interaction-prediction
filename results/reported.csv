@@ -1,0 +1,5 @@
+model,seeds,roc_auc_mean,roc_auc_sd,average_precision_mean,average_precision_sd,precision_at_20_mean,precision_at_50_mean
+XGBoost,5,0.532,0.057,0.558,0.042,0.530,0.516
+Random Forest,5,0.531,0.072,0.555,0.044,0.520,0.524
+length_only,5,0.463,0.052,,,,
+shuffled_label,5,0.474,0.036,,,,

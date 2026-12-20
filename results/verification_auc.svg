@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="467" viewBox="0 0 950 467" role="img">
+<title>Verification run. ROC-AUC by gene-symbol partition</title>
+<desc>All ten 95% bootstrap confidence intervals include a ROC-AUC of 0.50.</desc>
+<rect width="950" height="467" fill="#fff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#192e46" font-size="15">
+<text x="24" y="34" font-weight="bold" font-size="21">ROC-AUC by held-out partition</text>
+<text x="24" y="59" fill="#465d70">Verification run · 95% bootstrap intervals · 2,000 resamples per split</text>
+<circle cx="648" cy="32" r="5.5" fill="#006e68"/>
+<text x="662" y="37">XGBoost</text>
+<path d="M772 25 l7 7 -7 7 -7 -7Z" fill="#395ab8"/>
+<text x="786" y="37">Random Forest</text>
+<text x="24" y="97" font-weight="bold">Seed</text>
+<text x="106" y="97" text-anchor="middle" font-weight="bold">Pairs</text>
+<text x="648" y="97" font-weight="bold">AUC</text>
+<text x="748" y="97" font-weight="bold">95% interval</text>
+<rect x="15" y="110" width="918" height="60" fill="#f3f6fa"/>
+<text x="24" y="145">42</text>
+<text x="106" y="145" text-anchor="middle">62</text>
+<text x="24" y="205">7</text>
+<text x="106" y="205" text-anchor="middle">68</text>
+<rect x="15" y="230" width="918" height="60" fill="#f3f6fa"/>
+<text x="24" y="265">123</text>
+<text x="106" y="265" text-anchor="middle">90</text>
+<text x="24" y="325">2024</text>
+<text x="106" y="325" text-anchor="middle">78</text>
+<rect x="15" y="350" width="918" height="60" fill="#f3f6fa"/>
+<text x="24" y="385">99</text>
+<text x="106" y="385" text-anchor="middle">72</text>
+<path d="M183.5 110 v300" stroke="#d2dce7"/>
+<text x="183.5" y="97" text-anchor="middle">0.30</text>
+<path d="M276.5 110 v300" stroke="#d2dce7"/>
+<text x="276.5" y="97" text-anchor="middle">0.40</text>
+<path d="M369.5 110 v300" stroke="#65768a" stroke-dasharray="5 4" stroke-width="1.6"/>
+<text x="369.5" y="97" text-anchor="middle">0.50</text>
+<path d="M462.5 110 v300" stroke="#d2dce7"/>
+<text x="462.5" y="97" text-anchor="middle">0.60</text>
+<path d="M555.5 110 v300" stroke="#d2dce7"/>
+<text x="555.5" y="97" text-anchor="middle">0.70</text>
+<path d="M227.41 128 H502.23 M227.41 124 v8 M502.23 124 v8" stroke="#006e68" stroke-width="2"/>
+<circle cx="368.05" cy="128" r="5" fill="#006e68"/>
+<text x="648" y="133" fill="#006e68">0.4984</text>
+<text x="748" y="133" fill="#006e68">0.3472 – 0.6427</text>
+<path d="M194.81 152 H459.42 M194.81 148 v8 M459.42 148 v8" stroke="#395ab8" stroke-width="2"/>
+<path d="M327.4 146 l6 6 -6 6 -6 -6Z" fill="#395ab8"/>
+<text x="648" y="157" fill="#395ab8">0.4547</text>
+<text x="748" y="157" fill="#395ab8">0.3122 – 0.5967</text>
+<path d="M332.05 188 H592.29 M332.05 184 v8 M592.29 184 v8" stroke="#006e68" stroke-width="2"/>
+<circle cx="462.02" cy="188" r="5" fill="#006e68"/>
+<text x="648" y="193" fill="#006e68">0.5995</text>
+<text x="748" y="193" fill="#006e68">0.4597 – 0.7396</text>
+<path d="M317.99 212 H577.35 M317.99 208 v8 M577.35 208 v8" stroke="#395ab8" stroke-width="2"/>
+<path d="M450.75 206 l6 6 -6 6 -6 -6Z" fill="#395ab8"/>
+<text x="648" y="217" fill="#395ab8">0.5874</text>
+<text x="748" y="217" fill="#395ab8">0.4446 – 0.7235</text>
+<path d="M329.22 248 H556.1 M329.22 244 v8 M556.1 244 v8" stroke="#006e68" stroke-width="2"/>
+<circle cx="444.59" cy="248" r="5" fill="#006e68"/>
+<text x="648" y="253" fill="#006e68">0.5807</text>
+<text x="748" y="253" fill="#006e68">0.4567 – 0.7006</text>
+<path d="M303.79 272 H535.08 M303.79 268 v8 M535.08 268 v8" stroke="#395ab8" stroke-width="2"/>
+<path d="M424.84 266 l6 6 -6 6 -6 -6Z" fill="#395ab8"/>
+<text x="648" y="277" fill="#395ab8">0.5595</text>
+<text x="748" y="277" fill="#395ab8">0.4293 – 0.6780</text>
+<path d="M310.09 308 H548.4 M310.09 304 v8 M548.4 304 v8" stroke="#006e68" stroke-width="2"/>
+<circle cx="427.89" cy="308" r="5" fill="#006e68"/>
+<text x="648" y="313" fill="#006e68">0.5628</text>
+<text x="748" y="313" fill="#006e68">0.4361 – 0.6924</text>
+<path d="M366.42 332 H593.4 M366.42 328 v8 M593.4 328 v8" stroke="#395ab8" stroke-width="2"/>
+<path d="M481.09 326 l6 6 -6 6 -6 -6Z" fill="#395ab8"/>
+<text x="648" y="337" fill="#395ab8">0.6200</text>
+<text x="748" y="337" fill="#395ab8">0.4967 – 0.7408</text>
+<path d="M219.76 368 H471.42 M219.76 364 v8 M471.42 364 v8" stroke="#006e68" stroke-width="2"/>
+<circle cx="345.1" cy="368" r="5" fill="#006e68"/>
+<text x="648" y="373" fill="#006e68">0.4738</text>
+<text x="748" y="373" fill="#006e68">0.3390 – 0.6096</text>
+<path d="M186.17 392 H441.48 M186.17 388 v8 M441.48 388 v8" stroke="#395ab8" stroke-width="2"/>
+<path d="M312.81 386 l6 6 -6 6 -6 -6Z" fill="#395ab8"/>
+<text x="648" y="397" fill="#395ab8">0.4390</text>
+<text x="748" y="397" fill="#395ab8">0.3029 – 0.5774</text>
+<text x="24" y="443" fill="#465d70">Pair counts include both classes. The dashed line marks chance performance (0.50).</text>
+</g>
+</svg>

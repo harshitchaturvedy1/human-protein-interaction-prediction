@@ -1,0 +1,41 @@
+{
+  "title": "Sequence-Based Evaluation of Human Protein-Protein Interactions Using BioGRID",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "gpl-3.0-only",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Chaturvedy, Harshit",
+      "affiliation": "Forsyth Central High School"
+    },
+    {
+      "name": "Sahni, Shivansh",
+      "affiliation": "Detroit Country Day School",
+      "orcid": "0009-0003-8930-3883"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Panda, Saioshan",
+      "type": "ProjectMember",
+      "affiliation": "Forsyth Central High School"
+    }
+  ],
+  "description": "This software provides a computational framework for evaluating the predictive utility of sequence-derived physicochemical properties in human protein-protein interaction prediction using experimentally documented interactions from BioGRID release 5.0.253.\n\nThe workflow incorporates 1,214,422 human physical interaction evidence records, a sequence-enriched sample of 1,000 observations, and a comprehensive exclusion index of 910,954 distinct interaction pairs. Following preprocessing and canonicalization, 954 unique observed interaction pairs involving 1,594 gene symbols were retained for evaluation.\n\nTwelve symmetric features were constructed from six protein properties, including sequence length, molecular weight, aromaticity, instability index, hydropathy, and isoelectric point. XGBoost and Random Forest classifiers were evaluated across five protein-disjoint partitions defined by gene symbol, with independently sampled unobserved pairs, bootstrap confidence intervals, and control experiments.\n\nThe original evaluation yielded mean ROC-AUC values of 0.532 and 0.531 for XGBoost and Random Forest, respectively. An independent computational verification yielded corresponding values of 0.543 and 0.532. Both analyses indicate that the evaluated physicochemical descriptors provide limited discriminatory power when generalizing to previously unseen gene symbols.\n\nThis release includes the complete evaluation workflow, sequence-enriched dataset, interaction exclusion index, feature engineering procedures, model evaluation scripts, split assignments, test predictions, statistical summaries, and reproducibility checks.\n\nThe software is distributed under the GNU General Public License v3.0. BioGRID and UniProt data retain their respective MIT and CC BY 4.0 licenses.",
+  "keywords": [
+    "Protein-protein interactions",
+    "Bioinformatics",
+    "Computational biology",
+    "Machine learning",
+    "BioGRID",
+    "Protein sequence analysis",
+    "Protein-disjoint evaluation",
+    "Physicochemical properties",
+    "XGBoost",
+    "Random Forest",
+    "Feature engineering",
+    "Computational reproducibility"
+  ]
+}

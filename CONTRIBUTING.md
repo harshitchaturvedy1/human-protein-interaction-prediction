@@ -1,62 +1,23 @@
-# Contributing Guidelines
+# Contributing
 
-## How to Contribute
+Use Python 3.11 and follow the [installation instructions](README.md#run-the-evaluation). Record the operating system and package versions when reporting a difference in model scores.
 
-This project is open to contributions! Whether you find bugs, want to add features, or improve documentation, we'd love your help.
+## Checking a change
 
-## Getting Started
+From the repository root, verify the archived predictions and run the five splits in a separate output directory.
 
-1. Fork the repository
-2. Clone your fork
-3. Create a new branch: `git checkout -b feature/your-feature-name`
-4. Make your changes
-5. Test thoroughly
-6. Commit with clear messages: `git commit -m "Add feature: description"`
-7. Push to your fork
-8. Open a Pull Request
+```bash
+python scripts/verify.py --bootstrap
+python scripts/protein_disjoint_evaluation.py --output-dir runs/check
+python scripts/verify.py --directory runs/check --compare
+```
 
-## Code Style
+The comparison uses the verification run in [results/verification](results/verification/). The original aggregate scores are in [results/reported.csv](results/reported.csv). See [Results and methods](RESULTS.md) for the distinction.
 
-- Use Python 3.8+
-- Follow PEP 8 style guide
-- Use meaningful variable and function names
-- Add docstrings to functions
+Keep generated files under `runs/`. If a proposed change affects the features, sampling, data or model settings, explain the change and report its results separately. Preserve the published inputs, outputs and [earlier implementations](archive/pre-v1.0.0/).
 
-## Testing
+## Pull requests
 
-Before submitting a PR:
-1. Test on sample data
-2. Verify outputs match expected format
-3. Check memory usage for large datasets
-4. Ensure no hard-coded paths
+Start from the current `main` branch. Describe what changed and which checks you ran. For changes to the offline workflow, check that it still runs with the included data and no network connection after installation.
 
-## Bug Reports
-
-When reporting bugs, include:
-- Python version
-- Dependencies versions
-- Minimal reproducible example
-- Expected vs actual behavior
-- Full error traceback
-
-## Feature Requests
-
-Describe:
-- The problem you're solving
-- Proposed solution
-- Why this would be useful
-
-## Documentation
-
-- Update README.md if adding features
-- Add docstrings to new functions
-- Include usage examples
-
-## Questions?
-
-- Open a GitHub issue for bugs or features
-- Email: harshitchaturvedy@gmail.com, saisohan.panda@gmail.com
-
----
-
-Thank you for contributing! 🙌
+The [version 1.0.0 archive](https://doi.org/10.5281/zenodo.25433292) is the permanent reference for that release. Use a new version for future deposits.

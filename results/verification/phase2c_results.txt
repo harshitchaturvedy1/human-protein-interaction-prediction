@@ -1,0 +1,34 @@
+Human protein interactions | Phase 2c verification
+============================================================
+Seeds: [42, 7, 123, 2024, 99]
+The control class contains pairs absent from the BioGRID physical subset.
+Values are means and population SDs across seeds. AUPRC is average precision.
+
+Seed    Train    Test    Positive test pairs    Boundary pairs excluded
+  42     1210      62                     31                        318
+   7     1198      68                     34                        321
+ 123     1226      90                     45                        296
+2024     1198      78                     39                        316
+  99     1228      72                     36                        304
+
+XGBoost
+  ROC-AUC:      0.5430 +/- 0.0485
+  AUPRC:        0.5522 +/- 0.0215
+  Precision@20: 0.5600
+  Precision@50: 0.5080
+
+Random Forest
+  ROC-AUC:      0.5321 +/- 0.0724
+  AUPRC:        0.5550 +/- 0.0443
+  Precision@20: 0.5200
+  Precision@50: 0.5240
+
+Length-only ROC-AUC: 0.4554 +/- 0.0604
+Shuffled-label ROC-AUC: 0.4400 +/- 0.0517
+
+Per-seed ROC-AUC with 95% bootstrap CI:
+  seed 42: XGBoost 0.4984 [0.3472, 0.6427], Random Forest 0.4547 [0.3122, 0.5967]
+  seed 7: XGBoost 0.5995 [0.4597, 0.7396], Random Forest 0.5874 [0.4446, 0.7235]
+  seed 123: XGBoost 0.5807 [0.4567, 0.7006], Random Forest 0.5595 [0.4293, 0.6780]
+  seed 2024: XGBoost 0.5628 [0.4361, 0.6924], Random Forest 0.6200 [0.4967, 0.7408]
+  seed 99: XGBoost 0.4738 [0.3390, 0.6096], Random Forest 0.4390 [0.3029, 0.5774]

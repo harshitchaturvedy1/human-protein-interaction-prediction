@@ -1,138 +1,87 @@
-"""
-filter_biogrid.py
-============================================================================
-Reproducible data-construction script for this project's BioGRID input.
+"""Rebuild the full exclusion index and check the sampled evidence against BioGRID.
 
-Starts from a named BioGRID release and applies the exact row-level
-filters used to produce biogrid_filtered.csv and the 1000-row modeling
-sample, biogrid_sample_1000_with_sequences.csv (sequences are added in a
-separate retrieval step, not by this script).
-
-BioGRID release used: BioGRID 5.0.253
-Source file:          BIOGRID-ALL-5.0.253.tab3.csv
-Download:              https://downloads.thebiogrid.org/File/BioGRID/Release-Archive/BIOGRID-5.0.253/BIOGRID-ALL-5.0.253.tab3.zip
-
-Filters applied (in order):
-  1. Experimental System Type == "physical"
-  2. Organism ID Interactor A == 9606 (Homo sapiens)
-  3. Organism ID Interactor B == 9606 (Homo sapiens)
-
-No pair-level cleaning (self-pairs, canonicalization, deduplication) is
-done here -- that happens downstream in the modeling pipeline
-(03c_phase2c_corrected_evaluation.py), which needs full control over
-canonicalization to keep it consistent with the protein-disjoint split.
-This script only reproduces the original row-level filtering.
-
-Expected result on BioGRID 5.0.253: 1,214,422 human-human physical
-evidence rows. (Downstream scripts may report a slightly different
-count of *unique canonical pairs*, since a single protein pair can have
-multiple evidence rows in BioGRID -- e.g. from different publications.)
-
-Columns retained (metadata not needed for this analysis is dropped --
-author, publication source, throughput, score, modification,
-qualifications, tags, ontology fields, synonyms, systematic names,
-TrEMBL accessions, RefSeq accessions):
-  - Interactor identifiers (BioGRID IDs)
-  - Official symbols (Interactor A / B)
-  - Experimental System
-  - Experimental System Type
-  - Source Database
-  - Swiss-Prot accessions (Interactor A / B)
-  - Organism IDs (Interactor A / B)
-  - Organism names (Interactor A / B)
-
-Output: biogrid_filtered.csv
-
-Note on sampling: the original 1000-row sample
-(biogrid_sample_1000_with_sequences.csv) was drawn from EVIDENCE ROWS
-via df.sample(n=1000, random_state=42), not from unique canonical
-protein pairs. This means the raw sample can and does contain duplicate
-or reversed (A-B / B-A) pairs -- confirmed: 2 such pairs were found and
-removed in the Phase 2c pipeline. Canonicalization and deduplication are
-handled downstream, not by resampling here, so this script's output
-matches what was actually used to generate the project's positive set.
-
-Usage:
-  python filter_biogrid.py --input BIOGRID-ALL-5.0.253.tab3.csv --output biogrid_filtered.csv
+Adapted from the BioGRID filtering pipeline on 2026-12-19.
 """
 
 import argparse
+import csv
+import gzip
+import hashlib
+import io
+from pathlib import Path
+
 import pandas as pd
 
-KEEP_COLUMNS = [
-    "BioGRID ID Interactor A", "BioGRID ID Interactor B",
-    "Official Symbol Interactor A", "Official Symbol Interactor B",
-    "Experimental System", "Experimental System Type",
-    "Source Database",
-    "SWISS-PROT Accessions Interactor A", "SWISS-PROT Accessions Interactor B",
-    "Organism ID Interactor A", "Organism ID Interactor B",
-    "Organism Name Interactor A", "Organism Name Interactor B",
-]
-
-HUMAN_TAXID = 9606
+ROOT = Path(__file__).resolve().parents[1]
+SAMPLE = ROOT / "data" / "biogrid_sample_1000_with_sequences.csv"
+INDEX = ROOT / "data" / "biogrid_known_pairs.csv.gz"
+ARCHIVE_SHA256 = "622416bb723190ef1555415675ac78715f3c1dd9a32c9d52ed9f638206bd682b"
+SYMBOLS = ["Official Symbol Interactor A", "Official Symbol Interactor B"]
 
 
-def filter_biogrid(input_path: str, output_path: str, sample_n: int = 1000, sample_seed: int = 42, input_sep: str = "\t", output_sep: str = "\t"):
-    """
-    input_sep / output_sep: BioGRID's official .tab3 files are TAB-separated
-    despite sometimes having a .csv-like name. Previously this script read
-    with sep="\\t" but wrote with pandas' to_csv() default (comma) with no
-    explicit sep argument -- a delimiter mismatch between the read and write
-    paths. Both are now explicit and independently overridable via CLI flags,
-    so the actual delimiter of your BioGRID release and the delimiter you
-    want downstream scripts to expect are both stated, not assumed.
-    If your local BIOGRID-ALL-*.csv is actually comma-separated (not the
-    tab-separated .tab3 format), pass --input-sep ",".
-    """
-    print(f"Loading {input_path} (delimiter: {'TAB' if input_sep == chr(9) else repr(input_sep)}) ...")
-    df = pd.read_csv(input_path, sep=input_sep, low_memory=False)
-    n_total = len(df)
-    print(f"  {n_total} total rows in raw release, {len(df.columns)} columns")
-    if len(df.columns) == 1:
-        print("  WARNING: only 1 column was parsed. This usually means the delimiter is wrong --")
-        print("  try the other value for --input-sep (comma vs tab).")
+def canonical_pairs(frame):
+    for a, b in frame[SYMBOLS].itertuples(index=False, name=None):
+        if a and b and a != b:
+            yield (a, b) if a < b else (b, a)
 
-    # Filter 1: physical evidence only (excludes genetic interactions)
-    df = df[df["Experimental System Type"].str.lower() == "physical"]
-    print(f"  After Experimental System Type == 'physical': {len(df)} rows")
 
-    # Filter 2 & 3: both interactors human
-    df = df[
-        (df["Organism ID Interactor A"] == HUMAN_TAXID) &
-        (df["Organism ID Interactor B"] == HUMAN_TAXID)
-    ]
-    print(f"  After both organisms == {HUMAN_TAXID} (human): {len(df)} rows")
+def write_pairs(pairs, destination):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with (
+        destination.open("wb") as raw,
+        gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as buffer,
+        io.TextIOWrapper(buffer, encoding="utf-8", newline="") as stream,
+    ):
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(SYMBOLS)
+        writer.writerows(sorted(pairs))
 
-    # Keep only the columns needed downstream
-    available_cols = [c for c in KEEP_COLUMNS if c in df.columns]
-    missing = set(KEEP_COLUMNS) - set(available_cols)
-    if missing:
-        print(f"  WARNING: expected columns not found in input, skipped: {missing}")
-    df = df[available_cols]
 
-    df.to_csv(output_path, index=False, sep=output_sep)
-    print(f"\nSaved filtered dataset to {output_path} (delimiter: {'TAB' if output_sep == chr(9) else repr(output_sep)}): {len(df)} rows")
+def rebuild(archive, destination):
+    with archive.open("rb") as source:
+        if hashlib.file_digest(source, "sha256").hexdigest() != ARCHIVE_SHA256:
+            raise ValueError("Expected the original BIOGRID-ALL-5.0.253.tab3.zip archive.")
 
-    # Modeling sample (evidence-row sample, not canonical-pair sample --
-    # see note in module docstring)
-    sample_df = df.sample(n=min(sample_n, len(df)), random_state=sample_seed)
-    sample_path = output_path.replace(".csv", f"_sample_{sample_n}.csv")
-    sample_df.to_csv(sample_path, index=False, sep=output_sep)
-    print(f"Saved {sample_n}-row evidence sample to {sample_path} (delimiter: {'TAB' if output_sep == chr(9) else repr(output_sep)})")
-    print("\nNOTE: this sample is drawn from evidence rows and may contain")
-    print("duplicate or reversed (A-B/B-A) pairs. Downstream modeling code")
-    print("canonicalizes and deduplicates before use.")
+    sample = pd.read_csv(SAMPLE, dtype=str, keep_default_na=False)
+    metadata = [c for c in sample.columns if not c.startswith("Sequence Interactor ")]
+    # Draw evidence positions before deduplication. Preserve the original sample order.
+    positions = pd.RangeIndex(1_214_422).to_series().sample(n=1000, random_state=42).to_numpy()
+    evidence = []
+    pairs = set()
+    count = 0
+    with pd.read_csv(
+        archive, sep="\t", usecols=metadata, dtype=str, keep_default_na=False, chunksize=100_000
+    ) as reader:
+        for chunk in reader:
+            keep = (
+                chunk["Experimental System Type"].str.lower().eq("physical")
+                & chunk["Organism ID Interactor A"].eq("9606")
+                & chunk["Organism ID Interactor B"].eq("9606")
+            )
+            rows = chunk.loc[keep, metadata]
+            rows.index = pd.RangeIndex(count, count + len(rows))
+            count += len(rows)
+            evidence.append(rows.loc[rows.index.isin(positions)])
+            pairs.update(canonical_pairs(rows))
 
-    return df
+    if count != 1_214_422 or len(pairs) != 910_954:
+        raise ValueError(f"Unexpected counts of {count} evidence rows and {len(pairs)} pairs.")
+    drawn = pd.concat(evidence).loc[positions].reset_index(drop=True)
+    pd.testing.assert_frame_equal(drawn, sample[metadata])
+    write_pairs(pairs, destination)
+    print(f"{count:,} physical human evidence rows. All {len(drawn):,} sampled rows match.")
+    print(f"Saved {len(pairs):,} canonical pairs to {destination}.")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Filter BioGRID release to human-human physical interactions.")
-    parser.add_argument("--input", required=True, help="Path to raw BIOGRID-ALL-*.tab3.csv")
-    parser.add_argument("--output", default="biogrid_filtered.csv", help="Path to write filtered CSV")
-    parser.add_argument("--sample-n", type=int, default=1000, help="Rows to sample for the modeling set")
-    parser.add_argument("--sample-seed", type=int, default=42, help="Random seed for sampling")
-    parser.add_argument("--input-sep", default="\t", help="Delimiter of the input file (default: tab, BioGRID's standard .tab3 format)")
-    parser.add_argument("--output-sep", default="\t", help="Delimiter to write output with (default: tab, to match input; use ',' for a standard CSV)")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--input", type=Path, required=True, help="BioGRID ALL 5.0.253 TAB3 ZIP"
+    )
+    parser.add_argument("--output", type=Path, default=ROOT / "runs" / INDEX.name)
     args = parser.parse_args()
-    filter_biogrid(args.input, args.output, args.sample_n, args.sample_seed, args.input_sep, args.output_sep)
+    if not args.output.name.endswith(".csv.gz") or any(
+        args.output.resolve().is_relative_to(ROOT / name) for name in ("data", "results")
+    ):
+        parser.error("Choose a .csv.gz output path outside data/ and results/.")
+    rebuild(args.input, args.output)
